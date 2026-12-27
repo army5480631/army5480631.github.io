@@ -1,0 +1,12 @@
+[
+  [
+    { "number": 6, "code": "SR", "name": "りんご", "vegetable": "ねぎ" },
+    { "number": 14, "code": "N", "name": "みかん", "vegetable": "ごぼう" },
+    { "number": 27, "code": "R", "name": "ぶどう", "vegetable": "れんこん" }
+  ],
+  [
+    { "number": 13, "code": "R", "name": "いちご", "vegetable": "レタス" },
+    { "number": 21, "code": "SR", "name": "もも", "vegetable": "アスパラ" },
+    { "number": 35, "code": "N", "name": "りんご", "vegetable": "かぼちゃ" }
+  ]
+]
