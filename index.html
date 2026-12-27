@@ -271,6 +271,32 @@
     }
 
     /* =========================================
+       カード選択プルダウン
+       ========================================= */
+    .picker-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .picker-select {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+
+    .picker-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* =========================================
        検索結果カード・行スタイル
        ========================================= */
     .result-list {
@@ -417,14 +443,14 @@
       <button type="button" class="mode-btn active" data-mode="normal">D1枠</button>
       <button type="button" class="mode-btn" data-mode="r">D2枠</button>
     </div>
-    <!-- 検索入力欄（入力＋候補リスト方式） -->
+
+    <!-- 検索入力欄 -->
     <div class="search-row">
-      <input id="num1" type="text" list="cardCandidates" placeholder="1つ目" autocomplete="off" />
-      <input id="num2" type="text" list="cardCandidates" placeholder="2つ目" autocomplete="off" />
-      <input id="num3" type="text" list="cardCandidates" placeholder="3つ目" autocomplete="off" />
+      <input id="num1" type="text" inputmode="numeric" placeholder="1つ目" autocomplete="off" />
+      <input id="num2" type="text" inputmode="numeric" placeholder="2つ目" autocomplete="off" />
+      <input id="num3" type="text" inputmode="numeric" placeholder="3つ目" autocomplete="off" />
       <button id="btn" type="button">検索</button>
     </div>
-    <datalist id="cardCandidates"></datalist>
 
     <!-- 結果切り替えナビゲーション -->
     <div id="navRow" class="nav-row">
@@ -433,8 +459,13 @@
       <button id="nextBtn" type="button" class="nav-btn" aria-label="次の配列">▶</button>
     </div>
 
-    <!-- ステータス・結果表示エリア -->
+    <!-- ステータス・カード選択プルダウン・結果表示エリア -->
     <div id="status" class="status"></div>
+    <div class="picker-row">
+      <select id="cardPicker" class="picker-select" aria-label="カードから番号を選択">
+        <option value="">カード一覧から選択して入力...</option>
+      </select>
+    </div>
     <div id="result" class="result-list"></div>
   </main>
 
@@ -455,7 +486,7 @@
     const buttonEl = document.getElementById("btn");
     const statusEl = document.getElementById("status");
     const resultEl = document.getElementById("result");
-    const datalistEl = document.getElementById("cardCandidates");
+    const cardPickerEl = document.getElementById("cardPicker");
     const datasetButtonsEl = document.getElementById("datasetButtons");
     const modeButtonsEl = document.getElementById("modeButtons");
     const navRowEl = document.getElementById("navRow");
@@ -468,11 +499,11 @@
     let currentQueryText = "";
 
     /* =========================================
-       候補リスト（datalist）の生成関数
+       カード選択プルダウンの生成関数
        ========================================= */
-    function populateDatalist() {
-      if (!datalistEl) return;
-      datalistEl.innerHTML = "";
+    function populateCardPicker() {
+      if (!cardPickerEl) return;
+      cardPickerEl.innerHTML = '<option value="">カード一覧から選択して入力...</option>';
 
       const itemByNumber = new Map();
       dataGroups.forEach((group) => {
@@ -487,9 +518,9 @@
       sortedNumbers.forEach((num) => {
         const item = itemByNumber.get(num);
         const option = document.createElement("option");
-        // valueに番号だけでなく名前も入れて、候補から選んでもそのまま検索できるようにする
-        option.value = `${item.number} [${item.name} / ${item.vegetable}]`;
-        datalistEl.appendChild(option);
+        option.value = String(item.number);
+        option.textContent = `${item.number} [${item.name} / ${item.vegetable}]`;
+        cardPickerEl.appendChild(option);
       });
     }
 
@@ -533,7 +564,7 @@
           )
         );
         isLoaded = true;
-        populateDatalist();
+        populateCardPicker();
         const totalCards = dataGroups.reduce((sum, group) => sum + group.length, 0);
         statusEl.textContent = `✅ ${filePath} の読み込み成功：${dataGroups.length} 配列（合計 ${totalCards} 件）`;
         console.log("JSON読み込み成功:", filePath, dataGroups);
@@ -740,6 +771,19 @@
     });
 
     buttonEl.addEventListener("click", searchNumbers);
+
+    cardPickerEl.addEventListener("change", () => {
+      const selectedNumber = cardPickerEl.value;
+      if (!selectedNumber) return;
+
+      // 空いている入力欄（1つ目→2つ目→3つ目）にセット。全部埋まっていれば1つ目を上書き
+      const emptyInput = inputEls.find((el) => el.value.trim() === "");
+      const targetInput = emptyInput || inputEls[0];
+      targetInput.value = selectedNumber;
+
+      // 連続で選びやすいように選択を先頭に戻す
+      cardPickerEl.value = "";
+    });
 
     inputEls.forEach((el) => {
       el.addEventListener("keydown", (event) => {
