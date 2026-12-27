@@ -519,7 +519,7 @@
         const item = itemByNumber.get(num);
         const option = document.createElement("option");
         option.value = String(item.number);
-        option.textContent = `${item.number} [${item.name} / ${item.vegetable}]`;
+        option.textContent = `${item.number} [${item.code} / ${item.name} / ${item.vegetable}]`;
         cardPickerEl.appendChild(option);
       });
     }
