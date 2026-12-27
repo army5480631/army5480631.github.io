@@ -1,0 +1,23 @@
+[
+  [
+    { "number": 1, "code": "N", "name": "りんご", "vegetable": "にんじん" },
+    { "number": 25, "code": "R", "name": "みかん", "vegetable": "たまねぎ" },
+    { "number": 19, "code": "SR", "name": "ぶどう", "vegetable": "じゃがいも" },
+    { "number": 22, "code": "CO", "name": "いちご", "vegetable": "きゃべつ" },
+    { "number": 31, "code": "SSR", "name": "もも", "vegetable": "だいこん" }
+  ],
+  [
+    { "number": 2, "code": "SR", "name": "りんご", "vegetable": "にんじん" },
+    { "number": 5, "code": "N", "name": "みかん", "vegetable": "たまねぎ" },
+    { "number": 12, "code": "CO", "name": "ぶどう", "vegetable": "じゃがいも" },
+    { "number": 11, "code": "SSR", "name": "いちご", "vegetable": "きゃべつ" },
+    { "number": 42, "code": "N", "name": "もも", "vegetable": "だいこん" }
+  ],
+  [
+    { "number": 7, "code": "R", "name": "りんご", "vegetable": "にんじん" },
+    { "number": 3, "code": "SR", "name": "みかん", "vegetable": "たまねぎ" },
+    { "number": 8, "code": "N", "name": "ぶどう", "vegetable": "じゃがいも" },
+    { "number": 15, "code": "R", "name": "いちご", "vegetable": "きゃべつ" },
+    { "number": 39, "code": "SSR", "name": "もも", "vegetable": "だいこん" }
+  ]
+]
